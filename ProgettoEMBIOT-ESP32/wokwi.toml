@@ -1,4 +1,8 @@
 [wokwi]
 version = 1
-firmware = '.pio\build\esp32dev\firmware.hex'
+firmware = '.pio\build\esp32dev\firmware.bin'
 elf = '.pio\build\esp32dev\firmware.elf'
+
+[[chip]]
+name = 'compass'
+binary = 'chips/chip-compass.wasm'
