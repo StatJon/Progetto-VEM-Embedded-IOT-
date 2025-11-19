@@ -1,3 +1,19 @@
+# Progressi / Da ricordare
+
+**Fare librerie per:**
+- BMP6050
+- BMP280
+- GPS
+- Compass
+
+**Fare logica setup-loop**
+
+**Setup MQTT**
+
+**Connessioni MQTT**
+
+**Interfaccia HTML**
+
 # Risorse
 
 Progetto WOKWI: https://wokwi.com/projects/448038076036140033
