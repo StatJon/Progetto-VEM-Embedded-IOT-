@@ -4,7 +4,7 @@
 #include <Adafruit_Sensor.h>
 
 //Compass chip dependencies
-#include <Adafruit_HMC5883_U.h>
+#include <HMC5883L.h>
 
 //BMP280 Barometer chip dependencies
 #include <Adafruit_BMP280.h>
