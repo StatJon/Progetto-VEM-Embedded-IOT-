@@ -1,7 +1,10 @@
+//---Libraries------------------------------------------------//
+
 //General dependencies
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
+#include <HelloWorld.h> //testing
 
 //Compass chip dependencies
 #include <HMC5883L.h>
@@ -12,6 +15,12 @@
 //GPS chip dependencies
 #include "NMEA.h" //custom library in ./lib/NMEA
 
+//------------------------------------------------------------//
+//---Functions------------------------------------------------//
+
+
+//------------------------------------------------------------//
+//---loop-----------------------------------------------------//
 
 void setup() {
   // put your setup code here, to run once:
@@ -20,6 +29,9 @@ void setup() {
 }
 
 void loop() {
+  HelloWorldClass Hello;
+  Hello.printHelloWorld();
+
   // put your main code here, to run repeatedly:
 }
-
+//------------------------------------------------------------//
