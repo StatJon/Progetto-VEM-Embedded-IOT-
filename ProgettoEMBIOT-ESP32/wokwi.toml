@@ -10,3 +10,7 @@ binary = 'chips/chip-compass.wasm'
 [[chip]]
 name = 'bmp280'
 binary = 'chips/chip-bmp280.wasm'
+
+[[chip]]
+name = 'gps-fake'
+binary = 'chips/chip-gps-fake.wasm'

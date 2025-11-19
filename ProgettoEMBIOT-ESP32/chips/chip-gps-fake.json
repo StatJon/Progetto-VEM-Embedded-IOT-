@@ -1,0 +1,10 @@
+{
+  "name": "gps-fake",
+  "author": "Anderson Costa",
+  "pins": [
+    "RX",
+    "TX",
+    "GND",
+    "VCC"
+  ]
+}
