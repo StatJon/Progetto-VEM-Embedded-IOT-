@@ -6,3 +6,7 @@ elf = '.pio\build\esp32dev\firmware.elf'
 [[chip]]
 name = 'compass'
 binary = 'chips/chip-compass.wasm'
+
+[[chip]]
+name = 'bmp280'
+binary = 'chips/chip-bmp280.wasm'
