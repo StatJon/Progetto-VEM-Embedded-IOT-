@@ -1,3 +1,8 @@
+# Risorse
+
+Progetto WOKWI: https://wokwi.com/projects/448038076036140033
+
+
 # Progetto
 Avionica per drone
 
