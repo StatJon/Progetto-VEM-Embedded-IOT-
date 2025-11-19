@@ -1,0 +1,45 @@
+{
+  "version": 1.0,
+  "author": "Jonathan-Hiba",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": 24.04, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": -16.22,
+      "left": 233.32,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "chip-compass", "id": "chip1", "top": 87.42, "left": 244.8, "attrs": {} },
+    { "type": "chip-bmp280", "id": "chip2", "top": 173.82, "left": 244.8, "attrs": {} },
+    { "type": "chip-gps-fake", "id": "chip3", "top": 269.82, "left": 244.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:VCC", "esp:5V", "red", [ "v-19.28", "h-240", "v249.6" ] ],
+    [ "imu1:GND", "esp:GND.2", "black", [ "h-76.8", "v19.12" ] ],
+    [ "chip1:GND", "esp:GND.2", "black", [ "h-76.8", "v-86.4", "h-19.2" ] ],
+    [ "chip2:GND", "esp:GND.2", "black", [ "h-76.8", "v-67.2" ] ],
+    [ "chip3:GND", "esp:GND.2", "black", [ "v19.2", "h-180.59", "v-268.8" ] ],
+    [ "chip1:VCC", "esp:5V", "red", [ "h-28.8", "v-172.8", "h-211.2", "v249.6" ] ],
+    [ "chip2:VCC", "esp:5V", "red", [ "h-28.8", "v-220.8", "h-211.2", "v249.6" ] ],
+    [
+      "chip3:VCC",
+      "esp:5V",
+      "red",
+      [ "h1.81", "v19.2", "h-134.4", "v-336", "h-211.2", "v249.6" ]
+    ],
+    [ "imu1:SCL", "esp:22", "blue", [ "h-57.6", "v57.52" ] ],
+    [ "imu1:SDA", "esp:21", "gold", [ "h-67.2", "v76.72" ] ],
+    [ "chip2:SCK", "esp:22", "blue", [ "h-57.6", "v-144" ] ],
+    [ "chip2:SDI", "esp:21", "gold", [ "h-67.2", "v-124.8" ] ],
+    [ "chip1:SCL", "esp:22", "blue", [ "h-57.6", "v-48" ] ],
+    [ "chip1:SDA", "esp:21", "gold", [ "h-67.2", "v-9.6" ] ],
+    [ "chip3:TX", "esp:TX", "violet", [ "h-86.4", "v-220.8" ] ],
+    [ "esp:RX", "chip3:RX", "limegreen", [ "h28.8", "v201.6" ] ]
+  ],
+  "dependencies": {}
+}
