@@ -5,6 +5,10 @@
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
 #include <HelloWorld.h> //testing
+#include <MPU6050.h> //repository funzioni x MPU6050
+
+//Accel & Gyro MPU6050 dependencies
+#include <Adafruit_MPU6050.h>
 
 //Compass chip dependencies
 #include <HMC5883L.h>
@@ -19,6 +23,8 @@
 //---Functions------------------------------------------------//
 
 
+
+
 //------------------------------------------------------------//
 //---loop-----------------------------------------------------//
 
@@ -29,9 +35,22 @@ void setup() {
 }
 
 void loop() {
-  HelloWorldClass Hello;
-  Hello.printHelloWorld();
 
-  // put your main code here, to run repeatedly:
+
+
 }
 //------------------------------------------------------------//
+
+/*
+accel x
+accel y
+accel z
+gyro x
+gyro y
+azimut z
+height
+gps-latitude
+gps-longitude
+gps-speed
+
+*/
