@@ -1,3 +1,16 @@
+# PlatformIO
+
+Usare PlatformIO per buildare il firmware ed avviarlo
+1. Aprire PlatformIO dalla sidebar
+2. Home -> Quick access -> Open Folder -> Aprire cartella SimulAvionica-ESP32
+3. Attendere il caricamento
+4. Aprire PlatformIo dalla sidebar, dalla barra di sinistra doppio click su Project Tasks \ General \ Build
+5. Attendere la build da terminale
+6. Tornare alla lista dei file e selezionare diagram.json
+7. Avviare con il tasto play nella schermata di wokwi
+
+Nota: Il build NON è sincronizzato su git, buildare ad ogni modifica
+
 # Progressi / Da ricordare
 
 **Fare librerie per:**
