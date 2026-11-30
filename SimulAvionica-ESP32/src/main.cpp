@@ -1,4 +1,4 @@
-//---Libraries------------------------------------------------//
+//--- Libraries------------------------------------------------//
 
 //General dependencies
 #include <Arduino.h>
@@ -15,12 +15,18 @@
 #include <PubSubClient.h> //Client MQTT
 #include <ArduinoJson.h> //Parser JSON
 
-//TODO Remove if useless
-#include <HelloWorld.h> //testing
-#include <MPU6050.h> //repository funzioni x MPU6050
+//--- Credentials
 
-//------------------------------------------------------------//
-//---Constants------------------------------------------------//
+#define WIFI_SSID "Wokwi-GUEST"
+#define WIFI_PASSWORD ""
+
+#define MQTT_HOST "broker.hivemq.com"
+#define MQTT_PORT 1883
+#define MQTT_CLIENT_ID "simulavionica-esp32"
+
+#define MQTT_TOPIC_PREFIX "jonhiba/drone"
+
+//---  Constants
 
 
 //------------------------------------------------------------//
@@ -34,7 +40,7 @@
 
 void setup() {
   // put your setup code here, to run once:
-  Serial.begin(11200);
+  Serial.begin(115200);
   Serial.print("Hello, World!");
 }
 
