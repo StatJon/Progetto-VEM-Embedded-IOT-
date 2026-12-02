@@ -1,4 +1,4 @@
-//--- Libraries------------------------------------------------//
+//--- Libraries
 
 //General dependencies
 #include <Arduino.h>
@@ -27,32 +27,59 @@
 
 #define MQTT_TOPIC_PREFIX "jonhiba/drone"
 
+
+
 //---  Globals
+
+const int pinGPS_RX = 16;
+const int pinGPS_TX = 17;
+
+const int pinSDA = 21;
+const int pinSCL = 22;
 
 Adafruit_MPU6050 mpu; // MotionProcessingUnit (AccelGyro)
 Adafruit_BMP280 bmp; // BarometricPressure (Barometer)
 Adafruit_HMC5883_Unified hmc; //HoneywellMagneticCompass (Compass)
 NMEA gps(GPRMC); // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
-//---Init Functions------------------------------------------------//
+//---Init Functions
+
+void initI2C(int sda, int scl) {
+  Wire.begin(sda, scl);
+  Serial.print("INFO: I2C initialized on pins: ");
+  Serial.print(sda);
+  Serial.print("; ");
+  Serial.println(scl);
+}
 
 void initMPU() {
-  
-};
+  if (!mpu.begin()) {
+    Serial.println("ERROR: MPU sensor not found");
+  } else {
+    Serial.println("INFO: MPU sensor connected and ready");
+    mpu.setAccelerometerRange(MPU6050_RANGE_2_G);
+    mpu.setGyroRange(MPU6050_RANGE_250_DEG);
+    mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
+    Serial.print("INFO: MPU sensor configured: ");
+    Serial.print(mpu.getAccelerometerRange());
+    Serial.print("; ");
+    Serial.print(mpu.getGyroRange());
+    Serial.print("; ");
+    Serial.println(mpu.getFilterBandwidth());
+  }
+}
 
 void initBMP() {
   
-};
+}
 
 void initHMC() {
 
-};
+}
 
 void initGPS() {
 
-};
-
-
+}
 
 //---Test Functions--------------------------------------------//
 
@@ -78,7 +105,11 @@ void testGPS() {
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
-  Serial.print("Hello, World!");
+  Serial.println("Hello, World!");
+  
+  initI2C(pinSDA,pinSCL);
+  initMPU();
+
 }
 
 void loop() {
