@@ -4,6 +4,7 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
+#include <WiFi.h>
 
 //Sensors
 #include <Adafruit_Sensor.h> //Adafruit sensors dependency
@@ -106,6 +107,18 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
   Serial.println("Hello, World!");
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6 );
+
+  Serial.println("Connessione in corso ");
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("Wifi connesso con successo");
+  Serial.println("IP : "+ WiFi.localIP());
   
   initI2C(pinSDA,pinSCL);
   initMPU();
