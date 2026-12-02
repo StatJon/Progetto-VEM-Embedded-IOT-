@@ -1,4 +1,15 @@
 section {
-   
-
+  border: 2px solid black;
+}
+#Status {
+    width: 200px;
+    margin: 10px;
+}
+#Telemetry {
+    width: 500px;
+    margin: 10px;
+}
+#Geofence {
+    width: 600px;
+    margin: 10px;
 }
