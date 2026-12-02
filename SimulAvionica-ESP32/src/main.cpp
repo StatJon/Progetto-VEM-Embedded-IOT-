@@ -4,6 +4,8 @@
 #include <Arduino.h>
 #include <Wire.h>
 
+#include <WiFi.h>
+
 // Sensors
 #include <Adafruit_Sensor.h>    //Adafruit sensors dependency
 #include <Adafruit_MPU6050.h>   //Accel & Gyro MPU6050 dependencies
@@ -192,7 +194,19 @@ void setup()
   Serial.begin(115200);
   Serial.println("Hello, World!");
 
-  initI2C(pinSDA, pinSCL);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6 );
+
+  Serial.println("Connessione in corso ");
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("Wifi connesso con successo");
+  Serial.println("IP : "+ WiFi.localIP());
+  
+  initI2C(pinSDA,pinSCL);
   initMPU();
   initBMP();
   initHMC();
