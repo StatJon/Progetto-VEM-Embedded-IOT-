@@ -29,6 +29,12 @@
 #define MQTT_TOPIC_PREFIX "jonhiba/drone"
 
 
+WiFiClient avionicaClient;
+PubSubClient mqttClient(avionicaClient);
+
+
+
+
 
 //---  Globals
 
@@ -42,6 +48,14 @@ Adafruit_MPU6050 mpu; // MotionProcessingUnit (AccelGyro)
 Adafruit_BMP280 bmp; // BarometricPressure (Barometer)
 Adafruit_HMC5883_Unified hmc; //HoneywellMagneticCompass (Compass)
 NMEA gps(GPRMC); // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
+//---Mqtt
+void mqttCallback (char* topic, byte* payload, unsigned int length){
+  char msg[128];
+  memcpy(msg, payload, length);
+  msg[length] = '\0';
+  
+
+}
 
 //---Init Functions
 
@@ -103,6 +117,7 @@ void testGPS() {
 
 //---loop-----------------------------------------------------//
 
+
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
@@ -119,7 +134,10 @@ void setup() {
 
   Serial.println("Wifi connesso con successo");
   Serial.println("IP : "+ WiFi.localIP());
+
+  mqttClient.setServer(MQTT_HOST, MQTT_PORT);
   
+
   initI2C(pinSDA,pinSCL);
   initMPU();
 
