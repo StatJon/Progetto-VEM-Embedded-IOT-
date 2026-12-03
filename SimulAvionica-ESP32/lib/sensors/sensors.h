@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <Wire.h>
+#include <SPI.h>
 
 #include "telemetry.h"
 
@@ -11,17 +12,24 @@
 #include <Adafruit_BMP280.h>    //BMP280 Barometer chip dependencies
 #include "NMEA.h"               //GPS chip dependencies, custom library in ./lib/NMEA
 
-const int pinGPS_RX = 16;
-const int pinGPS_TX = 17;
-const int pinSDA = 21;
-const int pinSCL = 22;
+const int pinGPS_RX = 16;   // SERIAL GPS RX
+const int pinGPS_TX = 17;   // SERIAL GPS TX
+const int pinSDA = 21;      // I2C Clock
+const int pinSCL = 22;      // I2C Line
+const int pinSCK = 18;      // SPI Clock
+const int pinSDO = 19;      // SPI Master In Slave Out 
+const int pinSDI = 23;      // SPI Master Out Slave In
+const int pinBMP_CS = 5;    // SPI BMP Slave Select
 
-extern Adafruit_MPU6050 mpu;                                       // MotionProcessingUnit (AccelGyro)
-extern Adafruit_BMP280 bmp;                                        // BarometricPressure (Barometer)
-extern Adafruit_HMC5883_Unified hmc;
-extern NMEA gps;                                            // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
+extern Adafruit_MPU6050 mpu;            // MotionProcessingUnit (AccelGyro)
+extern Adafruit_BMP280 bmp;             // BarometricPressure (Barometer)
+extern Adafruit_HMC5883_Unified hmc;    // HoneywellMagneticCompass (Compass)
+extern NMEA gps;                        // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
+
+extern float seaLevelPressure_hPa;
 
 void initI2C(int sda, int scl);
+void initSPI(int sck, int sdo, int sdi);
 
 void initMPU();
 void initBMP();

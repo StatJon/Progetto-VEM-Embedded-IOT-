@@ -17,6 +17,7 @@ void setup()
   Serial.println("INFO: Setup start");
 
   initI2C(pinSDA, pinSCL);
+  initSPI(pinSCK, pinSDO, pinSDI);
   initMPU();
   initBMP();
   initHMC();
@@ -32,6 +33,7 @@ void loop()
 {
   Serial.println("INFO: New Loop");
   outMPU(telemetry);
+  outBMP(telemetry);
   printTelemetry(telemetry);
   delay(1000); // TODO Substitute with millis when implementing MQTT
 }

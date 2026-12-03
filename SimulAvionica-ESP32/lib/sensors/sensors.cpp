@@ -3,20 +3,34 @@
 // --- Definitions
 
 Adafruit_MPU6050 mpu;                                       // MotionProcessingUnit (AccelGyro)
-Adafruit_BMP280 bmp;                                        // BarometricPressure (Barometer)
+Adafruit_BMP280 bmp(pinBMP_CS);                             // BarometricPressure (Barometer)
 Adafruit_HMC5883_Unified hmc = Adafruit_HMC5883_Unified(1); // HoneywellMagneticCompass (Compass)
-NMEA gps(GPRMC);
+NMEA gps(GPRMC);                                            // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
-// --- Init Functions
+float seaLevelPressure_hPa = 1013.25f;
+
+// --- Protocol Init Functions
 
 void initI2C(int sda, int scl)
 {
   Wire.begin(sda, scl);
   Serial.print("INFO: I2C initialized on pins: ");
   Serial.print(sda);
-  Serial.print("; ");
+  Serial.print(", ");
   Serial.println(scl);
 }
+
+void initSPI(int sck, int sdo, int sdi){
+  SPI.begin(sck, sdo, sdi);
+  Serial.print("INFO: SPI initialized on pins: ");
+  Serial.print(sck);
+  Serial.print(", ");
+  Serial.print(sdo);
+  Serial.print(", ");
+  Serial.println(sdi);
+}
+
+// --- Sensors Init Functions
 
 void initMPU()
 {
@@ -92,6 +106,15 @@ bool outMPU(Telemetry &t)
 
 bool outBMP(Telemetry &t)
 {
+  sensors_event_t temp, pres;
+  
+  bmp.getPressureSensor()->getEvent(&pres);
+  bmp.getTemperatureSensor()->getEvent(&temp);
+  
+  t.bmpOut.temp = temp.temperature;
+  t.bmpOut.pressure = pres.pressure;
+  t.bmpOut.altitude = bmp.readAltitude(seaLevelPressure_hPa);
+  
     return true;
 }
 
