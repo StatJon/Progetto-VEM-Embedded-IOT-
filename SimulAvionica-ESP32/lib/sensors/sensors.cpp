@@ -8,6 +8,7 @@ Adafruit_HMC5883_Unified hmc = Adafruit_HMC5883_Unified(1); // HoneywellMagnetic
 NMEA gps(GPRMC);                                            // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
 float seaLevelPressure_hPa = 1013.25f;
+float declinationAngle_Rad = 0.22f;
 
 // --- Protocol Init Functions
 
@@ -20,7 +21,8 @@ void initI2C(int sda, int scl)
   Serial.println(scl);
 }
 
-void initSPI(int sck, int sdo, int sdi){
+void initSPI(int sck, int sdo, int sdi)
+{
   SPI.begin(sck, sdo, sdi);
   Serial.print("INFO: SPI initialized on pins: ");
   Serial.print(sck);
@@ -107,23 +109,39 @@ bool outMPU(Telemetry &t)
 bool outBMP(Telemetry &t)
 {
   sensors_event_t temp, pres;
-  
+
   bmp.getPressureSensor()->getEvent(&pres);
   bmp.getTemperatureSensor()->getEvent(&temp);
-  
+
   t.bmpOut.temp = temp.temperature;
   t.bmpOut.pressure = pres.pressure;
   t.bmpOut.altitude = bmp.readAltitude(seaLevelPressure_hPa);
-  
-    return true;
+
+  return true;
 }
 
 bool outHMC(Telemetry &t)
 {
-    return true;
+  sensors_event_t event;
+  hmc.getEvent(&event);
+
+  float heading = atan2(event.magnetic.y, event.magnetic.x);
+  heading += declinationAngle_Rad;
+
+  if (heading < 0)
+    heading += 2 * PI;
+
+  if (heading > 2 * PI)
+    heading -= 2 * PI;
+
+  float heading_Deg = heading * 180 / M_PI;
+
+  t.hmcOut.heading = heading_Deg;
+
+  return true;
 }
 
 bool outGPS(Telemetry &t)
 {
-    return true;
+  return true;
 }

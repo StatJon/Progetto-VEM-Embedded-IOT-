@@ -27,6 +27,7 @@ extern Adafruit_HMC5883_Unified hmc;    // HoneywellMagneticCompass (Compass)
 extern NMEA gps;                        // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
 extern float seaLevelPressure_hPa;
+extern float declinationAngle_Rad;
 
 void initI2C(int sda, int scl);
 void initSPI(int sck, int sdo, int sdi);

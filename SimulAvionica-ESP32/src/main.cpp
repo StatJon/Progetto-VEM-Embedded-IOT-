@@ -34,6 +34,7 @@ void loop()
   Serial.println("INFO: New Loop");
   outMPU(telemetry);
   outBMP(telemetry);
+  outHMC(telemetry);
   printTelemetry(telemetry);
   delay(1000); // TODO Substitute with millis when implementing MQTT
 }
