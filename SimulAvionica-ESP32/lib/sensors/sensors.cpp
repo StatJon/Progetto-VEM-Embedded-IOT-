@@ -143,5 +143,15 @@ bool outHMC(Telemetry &t)
 
 bool outGPS(Telemetry &t)
 {
+  while (Serial2.available())
+  {
+    if (gps.decode(Serial2.read()))
+    {
+      t.gpsOut.lat = gps.gprmc_latitude();
+      t.gpsOut.lon = gps.gprmc_longitude();
+      t.gpsOut.speed = gps.gprmc_speed(MPS); //MPS == Meters per second
+    }
+  }
+
   return true;
 }

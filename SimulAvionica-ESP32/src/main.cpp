@@ -35,6 +35,7 @@ void loop()
   outMPU(telemetry);
   outBMP(telemetry);
   outHMC(telemetry);
+  outGPS(telemetry);
   printTelemetry(telemetry);
   delay(1000); // TODO Substitute with millis when implementing MQTT
 }
