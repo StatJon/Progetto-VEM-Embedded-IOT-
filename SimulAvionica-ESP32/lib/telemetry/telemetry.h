@@ -23,8 +23,11 @@ struct Telemetry
   BmpOut bmpOut;
   HmcOut hmcOut;
   GpsOut gpsOut;
+  uint32_t time;
+  
 };
 
 extern Telemetry telemetry;
 
 void printTelemetry(const Telemetry &t);
+

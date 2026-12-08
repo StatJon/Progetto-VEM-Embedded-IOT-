@@ -87,7 +87,7 @@ void initGPS() // Warning: uses gps-fake-chip, only prints out predetermined gps
 
 // --- Output Functions
 
-bool outMPU(Telemetry &t)
+void outMPU(Telemetry &t)
 {
   sensors_event_t accel, gyro, temp;
 
@@ -102,11 +102,9 @@ bool outMPU(Telemetry &t)
   t.mpuOut.gyroy = gyro.gyro.y;
   t.mpuOut.gyroz = gyro.gyro.z;
   t.mpuOut.temp = temp.temperature;
-
-  return true;
 }
 
-bool outBMP(Telemetry &t)
+void outBMP(Telemetry &t)
 {
   sensors_event_t temp, pres;
 
@@ -116,11 +114,9 @@ bool outBMP(Telemetry &t)
   t.bmpOut.temp = temp.temperature;
   t.bmpOut.pressure = pres.pressure;
   t.bmpOut.altitude = bmp.readAltitude(seaLevelPressure_hPa);
-
-  return true;
 }
 
-bool outHMC(Telemetry &t)
+void outHMC(Telemetry &t)
 {
   sensors_event_t event;
   hmc.getEvent(&event);
@@ -137,11 +133,9 @@ bool outHMC(Telemetry &t)
   float heading_Deg = heading * 180 / M_PI;
 
   t.hmcOut.heading = heading_Deg;
-
-  return true;
 }
 
-bool outGPS(Telemetry &t)
+void outGPS(Telemetry &t)
 {
   while (Serial2.available())
   {
@@ -149,9 +143,12 @@ bool outGPS(Telemetry &t)
     {
       t.gpsOut.lat = gps.gprmc_latitude();
       t.gpsOut.lon = gps.gprmc_longitude();
-      t.gpsOut.speed = gps.gprmc_speed(MPS); //MPS == Meters per second
+      t.gpsOut.speed = gps.gprmc_speed(MPS); // MPS == Meters per second
     }
   }
+}
 
-  return true;
+void outTime(Telemetry &t)
+{
+  t.time = millis();
 }

@@ -37,7 +37,8 @@ void initBMP();
 void initHMC();
 void initGPS();
 
-bool outMPU(Telemetry &t);
-bool outBMP(Telemetry &t);
-bool outHMC(Telemetry &t);
-bool outGPS(Telemetry &t);
+void outMPU(Telemetry &t);
+void outBMP(Telemetry &t);
+void outHMC(Telemetry &t);
+void outGPS(Telemetry &t);
+void outTime(Telemetry &t);

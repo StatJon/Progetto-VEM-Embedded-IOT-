@@ -5,15 +5,20 @@
 #include <Wire.h>
 
 // Modules
+#include "comms.h"
+#include "geofence.h"
+#include "mqttPackets.h"
 #include "sensors.h"
 #include "telemetry.h"
-#include "comms.h"
+
+unsigned long lastTelemetryMs;
+const unsigned long TELEMETRY_INTERVAL_MS = 1000;
 
 // --- MAIN
 
 void setup()
 {
-  Serial.begin(115200);  
+  Serial.begin(115200);
   Serial.println("INFO: Setup start");
 
   initI2C(pinSDA, pinSCL);
@@ -31,27 +36,18 @@ void setup()
 
 void loop()
 {
-  Serial.println("INFO: New Loop");
-  outMPU(telemetry);
-  outBMP(telemetry);
-  outHMC(telemetry);
-  outGPS(telemetry);
-  printTelemetry(telemetry);
-  delay(1000); // TODO Substitute with millis when implementing MQTT
+  // Loop telemetry, valutare se spostare in telemetry.h/cpp
+  unsigned long nowMs = millis();
+  if (nowMs - lastTelemetryMs >= TELEMETRY_INTERVAL_MS)
+  {
+    lastTelemetryMs = nowMs;
+    Serial.println("INFO: New Telemetry Loop");
+    outMPU(telemetry);
+    outBMP(telemetry);
+    outHMC(telemetry);
+    outGPS(telemetry);
+    outTime(telemetry);
+    printTelemetry(telemetry);
+  }
+
 }
-
-//------------------------------------------------------------//
-
-/*
-accel x
-accel y
-accel z
-gyro x
-gyro y
-azimut z
-height
-gps-latitude
-gps-longitude
-gps-speed
-
-*/
