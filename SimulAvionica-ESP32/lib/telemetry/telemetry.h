@@ -1,5 +1,8 @@
 #pragma once
 
+#include <Arduino.h>
+
+// -- Structs
 struct MpuOut
 {
   float accelx, accely, accelz, gyrox, gyroy, gyroz, temp;
@@ -16,7 +19,6 @@ struct GpsOut
 {
   float lat, lon, speed;
 };
-
 struct Telemetry
 {
   MpuOut mpuOut;
@@ -27,7 +29,8 @@ struct Telemetry
   
 };
 
+// -- Globals
 extern Telemetry telemetry;
 
+// -- Functions
 void printTelemetry(const Telemetry &t);
-

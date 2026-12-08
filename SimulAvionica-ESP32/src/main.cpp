@@ -21,6 +21,8 @@ void setup()
   Serial.begin(115200);
   Serial.println("INFO: Setup start");
 
+  resetGeofence();
+
   initI2C(pinSDA, pinSCL);
   initSPI(pinSCK, pinSDO, pinSDI);
   initMPU();
@@ -42,12 +44,15 @@ void loop()
   {
     lastTelemetryMs = nowMs;
     Serial.println("INFO: New Telemetry Loop");
+
     outMPU(telemetry);
     outBMP(telemetry);
     outHMC(telemetry);
     outGPS(telemetry);
     outTime(telemetry);
-    printTelemetry(telemetry);
-  }
 
+    printTelemetry(telemetry);
+
+    geofenceCheckAndAlert(telemetry);
+  }
 }

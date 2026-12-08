@@ -12,6 +12,7 @@
 #include <Adafruit_BMP280.h>    //BMP280 Barometer chip dependencies
 #include "NMEA.h"               //GPS chip dependencies, custom library in ./lib/NMEA
 
+// -- Constants
 const int pinGPS_RX = 16;   // SERIAL GPS RX
 const int pinGPS_TX = 17;   // SERIAL GPS TX
 const int pinSDA = 21;      // I2C Clock
@@ -21,13 +22,16 @@ const int pinSDO = 19;      // SPI Master In Slave Out
 const int pinSDI = 23;      // SPI Master Out Slave In
 const int pinBMP_CS = 5;    // SPI BMP Slave Select
 
+const float seaLevelPressure_hPa = 1013.25f; 
+const float declinationAngle_Rad = 0.22f;
+
+// -- Globals
 extern Adafruit_MPU6050 mpu;            // MotionProcessingUnit (AccelGyro)
 extern Adafruit_BMP280 bmp;             // BarometricPressure (Barometer)
 extern Adafruit_HMC5883_Unified hmc;    // HoneywellMagneticCompass (Compass)
 extern NMEA gps;                        // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
-extern float seaLevelPressure_hPa;
-extern float declinationAngle_Rad;
+// -- Functions
 
 void initI2C(int sda, int scl);
 void initSPI(int sck, int sdo, int sdi);

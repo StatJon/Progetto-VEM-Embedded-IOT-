@@ -1,4 +1,3 @@
-#include <Arduino.h>
 #include "telemetry.h"
 
 Telemetry telemetry;

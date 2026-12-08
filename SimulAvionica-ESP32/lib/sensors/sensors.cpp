@@ -7,9 +7,6 @@ Adafruit_BMP280 bmp(pinBMP_CS);                             // BarometricPressur
 Adafruit_HMC5883_Unified hmc = Adafruit_HMC5883_Unified(1); // HoneywellMagneticCompass (Compass)
 NMEA gps(GPRMC);                                            // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
-float seaLevelPressure_hPa = 1013.25f;
-float declinationAngle_Rad = 0.22f;
-
 // --- Protocol Init Functions
 
 void initI2C(int sda, int scl)
