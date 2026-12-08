@@ -2,13 +2,15 @@
 
 char bufferTxMqtt[bufferTxMqtt_size];
 
-void hello() {
+void hello()
+{
     JsonDocument msg;
     msg["msg"] = "Hello from drone!";
     serializeJson(msg, bufferTxMqtt, bufferTxMqtt_size);
 }
 
-void writeJsonTelemetry(const Telemetry &t) {
+void writeJsonTelemetry(const Telemetry &t)
+{
     JsonDocument msg;
     msg["timestamp"] = t.time;
     msg["accelx"] = t.mpuOut.accelx;
@@ -25,4 +27,24 @@ void writeJsonTelemetry(const Telemetry &t) {
     msg["lon"] = t.gpsOut.lon;
     msg["speed"] = t.gpsOut.speed;
     serializeJson(msg, bufferTxMqtt, bufferTxMqtt_size);
+}
+
+void readJsonGeofence()
+{
+    JsonDocument msg;
+    const char* incoming = {} ; //placeholder, sostituire con il messaggio ricevuto realmente
+    DeserializationError error = deserializeJson(msg, incoming);
+    if (error)
+    {
+        Serial.print(F("deserializeJson() failed: "));
+        Serial.println(error.f_str());
+        return;
+    }
+
+    //placeholder decidere firma e posizione variabili
+    /**
+    float lat = msg["lat"];
+    float lon = msg["lon"];
+    float alt = msg["alt"];
+    */
 }
