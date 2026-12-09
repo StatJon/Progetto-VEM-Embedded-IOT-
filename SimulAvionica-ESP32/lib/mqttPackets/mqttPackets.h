@@ -17,7 +17,7 @@ extern char bufferRxMqtt[bufferMqtt_size];
 
 // Mqtt test function
 void writeHelloDrone();
-void readHelloWeb();
+void readHelloWeb(const char *payload, unsigned int length);
 void writeJsonTelemetry(const Telemetry &t);
 void readJsonGeofence(const char *payload, unsigned int length);
 

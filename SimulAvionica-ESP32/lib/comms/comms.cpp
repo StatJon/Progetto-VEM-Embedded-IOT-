@@ -15,29 +15,7 @@ Contiene:
 WiFiClient avionicaClient;
 PubSubClient mqttClient(avionicaClient);
 
-// --- Mqtt
-void mqttCallback(char *topic, char *payload, unsigned int length) //TODO: controllare tipo di payload
-{
-    char msg[256];
-    memcpy(msg, payload, length);
-    msg[length] = '\0';
-
-   if (strcmp(topic, MQTT_TOPIC_HELLO_WEB) == 0 ){
-    readHelloWeb();
-        
-
-   }else if (strcmp(topic, MQTT_TOPIC_GEOFENCE) == 0){
-    readJsonGeofence(payload, length);
-
-    
-   }else{
-    Serial.println("ALERT: Topic not found");
-   }
-   
-
-
-}
-
+// -- WiFi
 void wifiConnect()
 {
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6);
@@ -54,11 +32,35 @@ void wifiConnect()
     Serial.println("IP : " + WiFi.localIP().toString());
 }
 
+// --- Mqtt
+
 void mqttSetup(){
     mqttClient.setServer(MQTT_HOST, MQTT_PORT);
     //mqttClient.setCallback(mqttCallback);
 }
 
+void mqttCallback(char *topic, byte *payload, unsigned int length) //TODO: controllare tipo di payload
+{
+    char msg[256];
+    memcpy(msg, payload, length);
+    msg[length] = '\0';
+
+   if (strcmp(topic, MQTT_TOPIC_HELLO_WEB) == 0 ){
+    readHelloWeb((const char *)payload, length);
+        
+
+   }else if (strcmp(topic, MQTT_TOPIC_GEOFENCE) == 0){
+    readJsonGeofence((const char*)payload, length);
+    
+   }else{
+    Serial.println("ALERT: Topic not found");
+   }
+}
+
 void mqttSend(){
+
+}
+
+void mqttLoop(){
 
 }

@@ -10,8 +10,18 @@ void writeHelloDrone()
     serializeJson(msg, bufferTxMqtt, bufferMqtt_size);
 }
 
-void readHelloWeb() {
-    
+void readHelloWeb(const char *payload, unsigned int length)
+{
+    JsonDocument msg;
+    DeserializationError error = deserializeJson(msg, payload, length);
+    if (error)
+    {
+        Serial.print(F("deserializeJson() failed: "));
+        Serial.println(error.f_str());
+        return;
+    }
+    Serial.print("INFO: HelloWeb received: ");
+    Serial.println(msg["msg"].as<const char *>());
 }
 
 void writeJsonTelemetry(const Telemetry &t)

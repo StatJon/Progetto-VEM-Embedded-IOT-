@@ -1,3 +1,80 @@
+# SimulAvionica
+
+Progetto Sistemi Embedded e IoT
+
+## Topic e messaggi protocollo mqtt
+
+### HelloDrone
+
+`jonhiba_drone/HelloDrone`
+
+```json
+{
+    "msg": "Hello from drone!"
+}
+```
+
+### HelloWeb
+
+`jonhiba_drone/HelloWeb`
+
+```json
+{
+    "msg": "Hello from website!"
+}
+```
+
+### Telemetry
+
+`jonhiba_drone/Telemetry` — drone → web, QoS 1, non retained. Pubblicato ogni 1 s da `writeJsonTelemetry()`.
+
+```json
+{
+    "timestamp": 123456,
+    "accelx": 0.01,
+    "accely": -0.02,
+    "accelz": 9.81,
+    "gyrox": 0.0,
+    "gyroy": 0.0,
+    "gyroz": 0.0,
+    "temp": 25.3,
+    "pressure": 1013.25,
+    "altitude": 12.4,
+    "heading": 90.0,
+    "lat": 44.4944,
+    "lon": 11.3408,
+    "speed": 1.5,
+    "geofenceAlert": false
+}
+```
+
+| Campo | Tipo | Unità | Sorgente |
+|---|---|---|---|
+| `timestamp` | uint32 | ms (millis) | `t.time` |
+| `accelx/y/z` | float | m/s² | MPU6050 |
+| `gyrox/y/z` | float | rad/s | MPU6050 |
+| `temp` | float | °C | BMP280 |
+| `pressure` | float | hPa | BMP280 |
+| `altitude` | float | m | BMP280 |
+| `heading` | float | gradi | HMC5883L |
+| `lat`, `lon` | float | gradi decimali | GPS (NMEA GPRMC) |
+| `speed` | float | m/s | GPS (NMEA GPRMC) |
+| `geofenceAlert` | bool | `true` = drone **fuori** dal geofence | `geofenceCheckAndAlert()` |
+
+### Geofence
+
+`jonhiba_drone/Geofence` — web → drone, QoS 1, retained. Pubblicato solo quando l'utente invia il form; parsato da `readJsonGeofence()` che sovrascrive `geofenceDataDrone`.
+
+```json
+{
+    "lat": 44.4944,
+    "lon": 11.3408,
+    "radiusM": 100.0
+}
+```
+
+`radiusM <= 0` disattiva il geofence (nessun alert).
+
 # PlatformIO
 
 Usare PlatformIO per buildare il firmware ed avviarlo

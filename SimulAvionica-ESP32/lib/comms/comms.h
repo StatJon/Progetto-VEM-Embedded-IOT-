@@ -33,7 +33,8 @@ Contiene:
 extern WiFiClient avionicaClient;
 extern PubSubClient mqttClient;
 
-void mqttCallback(char *topic, byte *payload, unsigned int length);
 void wifiConnect();
+
+void mqttCallback(char *topic, byte *payload, unsigned int length);
 void mqttSetup();
 void mqttSend();
