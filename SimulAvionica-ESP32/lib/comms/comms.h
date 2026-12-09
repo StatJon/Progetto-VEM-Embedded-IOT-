@@ -17,6 +17,7 @@ Contiene:
 #include <WiFi.h> // Networking WiFi
 #include <PubSubClient.h> // Client MQTT
 #include <ArduinoJson.h>  // Parser JSON
+#include <mqttPackets.h>
 
 #define WIFI_SSID "Wokwi-GUEST"
 #define WIFI_PASSWORD ""

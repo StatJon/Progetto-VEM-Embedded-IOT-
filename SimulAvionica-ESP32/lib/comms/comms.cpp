@@ -16,16 +16,18 @@ WiFiClient avionicaClient;
 PubSubClient mqttClient(avionicaClient);
 
 // --- Mqtt
-void mqttCallback(char *topic, byte *payload, unsigned int length)
+void mqttCallback(char *topic, char *payload, unsigned int length) //TODO: controllare tipo di payload
 {
     char msg[256];
     memcpy(msg, payload, length);
     msg[length] = '\0';
 
    if (strcmp(topic, MQTT_TOPIC_HELLO_WEB) == 0 ){
-
+    readHelloWeb();
+        
 
    }else if (strcmp(topic, MQTT_TOPIC_GEOFENCE) == 0){
+    readJsonGeofence(payload, length);
 
     
    }else{
@@ -54,7 +56,7 @@ void wifiConnect()
 
 void mqttSetup(){
     mqttClient.setServer(MQTT_HOST, MQTT_PORT);
-    mqttClient.setCallback(mqttCallback);
+    //mqttClient.setCallback(mqttCallback);
 }
 
 void mqttSend(){
