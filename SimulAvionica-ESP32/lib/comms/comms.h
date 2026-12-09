@@ -23,7 +23,11 @@ Contiene:
 #define MQTT_HOST "broker.hivemq.com"
 #define MQTT_PORT 1883
 #define MQTT_CLIENT_ID "simulavionica-esp32"
-#define MQTT_TOPIC_PREFIX "jonhiba/drone"
+#define MQTT_TOPIC_PREFIX "jonhiba_drone"
+#define MQTT_TOPIC_HELLO_DRONE MQTT_TOPIC_PREFIX "/HelloDrone"
+#define MQTT_TOPIC_HELLO_WEB MQTT_TOPIC_PREFIX "/HelloWeb"
+#define MQTT_TOPIC_TELEMETRY MQTT_TOPIC_PREFIX "/Telemetry"
+#define MQTT_TOPIC_GEOFENCE MQTT_TOPIC_PREFIX "/Geofence"
 
 extern WiFiClient avionicaClient;
 extern PubSubClient mqttClient;
@@ -31,3 +35,4 @@ extern PubSubClient mqttClient;
 void mqttCallback(char *topic, byte *payload, unsigned int length);
 void wifiConnect();
 void mqttSetup();
+void mqttSend();
