@@ -4,6 +4,9 @@ Telemetry telemetry;
 
 void printTelemetry(const Telemetry &t)
 {
+  Serial.print("Timestamp ");
+  Serial.println(t.time);
+
   Serial.print("MPU accel X:");
   Serial.print(t.mpuOut.accelx);
   Serial.print(" Y:");
@@ -46,6 +49,6 @@ void printTelemetry(const Telemetry &t)
   Serial.print(t.gpsOut.speed);
   Serial.println(" m/s");
 
-  Serial.print("Timestamp ");
-  Serial.println(t.time);
+  Serial.print("Geofence Alert: ");
+  Serial.println(t.geofenceAlert);
 }

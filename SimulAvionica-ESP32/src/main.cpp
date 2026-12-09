@@ -45,14 +45,13 @@ void loop()
     lastTelemetryMs = nowMs;
     Serial.println("INFO: New Telemetry Loop");
 
+    outTime(telemetry);
     outMPU(telemetry);
     outBMP(telemetry);
     outHMC(telemetry);
     outGPS(telemetry);
-    outTime(telemetry);
-
+    geofenceCheckAndAlert(telemetry);
     printTelemetry(telemetry);
 
-    geofenceCheckAndAlert(telemetry);
   }
 }

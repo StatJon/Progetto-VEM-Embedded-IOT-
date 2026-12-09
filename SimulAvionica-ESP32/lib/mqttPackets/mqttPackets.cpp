@@ -3,11 +3,15 @@
 char bufferTxMqtt[bufferMqtt_size];
 char bufferRxMqtt[bufferMqtt_size];
 
-void hello()
+void writeHelloDrone()
 {
     JsonDocument msg;
     msg["msg"] = "Hello from drone!";
     serializeJson(msg, bufferTxMqtt, bufferMqtt_size);
+}
+
+void readHelloWeb() {
+    
 }
 
 void writeJsonTelemetry(const Telemetry &t)
@@ -27,6 +31,7 @@ void writeJsonTelemetry(const Telemetry &t)
     msg["lat"] = t.gpsOut.lat;
     msg["lon"] = t.gpsOut.lon;
     msg["speed"] = t.gpsOut.speed;
+    msg["geofenceAlert"] = t.geofenceAlert;
     serializeJson(msg, bufferTxMqtt, bufferMqtt_size);
 }
 

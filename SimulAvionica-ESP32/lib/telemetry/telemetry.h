@@ -26,6 +26,7 @@ struct Telemetry
   HmcOut hmcOut;
   GpsOut gpsOut;
   uint32_t time;
+  bool geofenceAlert;
   
 };
 

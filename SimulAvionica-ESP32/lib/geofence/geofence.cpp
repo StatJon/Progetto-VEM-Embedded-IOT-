@@ -23,7 +23,10 @@ void geofenceCheckAndAlert(Telemetry &t)
         bool isInGeofence = gps.gprmc_distance_to(geofenceDataDrone.lat, geofenceDataDrone.lon, MTR) <= geofenceDataDrone.radiusM;
         if (isInGeofence)
         {
+            t.isInGeofence = true;
             Serial.println("ALERT: Drone outside the geofenced area");
         }
+    }else{
+        t.isInGeofence = false;
     }
 }
