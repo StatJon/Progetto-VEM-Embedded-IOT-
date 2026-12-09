@@ -18,9 +18,22 @@ PubSubClient mqttClient(avionicaClient);
 // --- Mqtt
 void mqttCallback(char *topic, byte *payload, unsigned int length)
 {
-    char msg[128];
+    char msg[256];
     memcpy(msg, payload, length);
     msg[length] = '\0';
+
+   if (strcmp(topic, MQTT_TOPIC_HELLO_WEB) == 0 ){
+
+
+   }else if (strcmp(topic, MQTT_TOPIC_GEOFENCE) == 0){
+
+    
+   }else{
+    Serial.println("ALERT: Topic not found");
+   }
+   
+
+
 }
 
 void wifiConnect()
@@ -41,4 +54,9 @@ void wifiConnect()
 
 void mqttSetup(){
     mqttClient.setServer(MQTT_HOST, MQTT_PORT);
+    mqttClient.setCallback(mqttCallback);
+}
+
+void mqttSend(){
+
 }
