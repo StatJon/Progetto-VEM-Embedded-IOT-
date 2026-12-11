@@ -1,15 +1,135 @@
+:root {
+    --tea-green: #ccd5ae;
+    --beige: #e9edc9;
+    --cornsilk: #fefae0;
+    --papaya-whip: #faedcd;
+    --light-bronze: #d4a373;
+
+    --ink: #2b2118;
+    --ink-muted: #5c4a32;
+
+    --bg: var(--cornsilk);
+    --card: var(--beige);
+    --border: var(--tea-green);
+    --text: var(--ink);
+    --text-muted: var(--ink-muted);
+    --accent: var(--light-bronze);
+    --radius: 6px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
 section {
-  border: 2px solid black;
+    width: 100%;
+    max-width: 420px;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }
-#Status {
-    width: 200px;
-    margin: 10px;
+
+#status-section,
+#telemetry-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-#Telemetry {
-    width: 500px;
-    margin: 10px;
+
+#status-label,
+#accel-label,
+#geofence-title {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
-#Geofence {
-    width: 600px;
-    margin: 10px;
+
+output {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+output:empty::before {
+    content: "—";
+    color: var(--text-muted);
+}
+
+#geofence-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+#geofence-section label {
+    display: block;
+    color: var(--text);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background: var(--cornsilk);
+    color: var(--text);
+    border: 1px solid var(--tea-green);
+    border-radius: var(--radius);
+    font-size: 1rem;
+}
+
+input[type="text"]::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+button {
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--papaya-whip);
+    outline: 1px solid var(--accent);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+#geofence-status {
+    margin: 0;
+    padding: 0.5rem;
+    text-align: center;
+    font-family: ui-monospace, Consolas, monospace;
+    color: var(--text-muted);
+    background: var(--papaya-whip);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
 }

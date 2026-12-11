@@ -5,11 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <script scr="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
+    <script scr="RicevAvionica-Web/script.js"></script>
     <title>Avionica</title>
 </head>
 
 <body>
-    <section id="Status">
+    <section id="status-section">
         <label>
             Stato:
             <output>
@@ -18,19 +20,25 @@
     </section>
 
     <section id="Telemetry">
-        <label>
+        <label id="accel-label">
             Accel:
-            <output>
+            <output id="accel-output"> </output>
         </label>
 
     </section>
-    <section id="Geofence">
-        <label>
-            Fence:
-            <input type="text">
+    <section id="geofence-section">
+        <p id="geofence-title">Fence:</p>
+        <label id="geofence-lat-label">
+            <input id="geofence-lat-input" placeholder="Latitudine" type="text" >
         </label>
-        <button>Invia</button>
-       <p>true</p> <!--da implementare il bool-->
+        <label id="geofence-lon-label">
+            <input id="geofence-lon-input" placeholder="Longitudine" type="text">
+        </label id="geofence-radius-label">
+        <label>
+            <input id="geofence-radius-input" placeholder="Raggio" type="text">
+        </label>
+        <button id="geofence-send-button">Invia</button>
+        <p id="geofence-status">true</p> <!--da implementare il bool-->
         
     </section>
 
