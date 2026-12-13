@@ -1,7 +1,6 @@
 #pragma once
 
 #include <ArduinoJson.h>
-#include <comms.h>
 #include <telemetry.h>
 #include <geofence.h>
 
@@ -20,4 +19,3 @@ void writeHelloDrone();
 void readHelloWeb(const char *payload, unsigned int length);
 void writeJsonTelemetry(const Telemetry &t);
 void readJsonGeofence(const char *payload, unsigned int length);
-

@@ -38,6 +38,9 @@ void setup()
 
 void loop()
 {
+  wifiCheck();
+  mqttLoop();
+
   // Loop telemetry, valutare se spostare in telemetry.h/cpp
   unsigned long nowMs = millis();
   if (nowMs - lastTelemetryMs >= TELEMETRY_INTERVAL_MS)

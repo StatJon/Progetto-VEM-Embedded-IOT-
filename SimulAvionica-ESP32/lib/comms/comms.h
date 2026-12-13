@@ -18,6 +18,7 @@ Contiene:
 #include <PubSubClient.h> // Client MQTT
 #include <ArduinoJson.h>  // Parser JSON
 #include <mqttPackets.h>
+#include <telemetry.h>
 
 #define WIFI_SSID "Wokwi-GUEST"
 #define WIFI_PASSWORD ""
@@ -30,11 +31,14 @@ Contiene:
 #define MQTT_TOPIC_TELEMETRY MQTT_TOPIC_PREFIX "/Telemetry"
 #define MQTT_TOPIC_GEOFENCE MQTT_TOPIC_PREFIX "/Geofence"
 
-extern WiFiClient avionicaClient;
+extern WiFiClient wifiClient;
 extern PubSubClient mqttClient;
 
 void wifiConnect();
-
+void wifiCheck();
 void mqttCallback(char *topic, byte *payload, unsigned int length);
-void mqttSetup();
 void mqttSend();
+void mqttReconnect();
+void mqttSubscribeAll();
+void mqttSetup();
+void mqttLoop();
