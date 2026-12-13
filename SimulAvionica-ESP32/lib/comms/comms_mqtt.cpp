@@ -22,6 +22,11 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
     }
 }
 
+void mqttSendHello(){
+    writeHelloDrone();
+    mqttClient.publish(MQTT_TOPIC_HELLO_DRONE, bufferTxMqtt);
+}
+
 void mqttSendTelemetry(const Telemetry &t)
 {
     unsigned long nowMs = millis();
@@ -65,6 +70,7 @@ void mqttSetup()
     mqttClient.setBufferSize(MQTT_BUFFER_SIZE);
     mqttClient.connect(MQTT_CLIENT_ID);
     mqttSubscribeAll();
+
 }
 
 void mqttLoop()
