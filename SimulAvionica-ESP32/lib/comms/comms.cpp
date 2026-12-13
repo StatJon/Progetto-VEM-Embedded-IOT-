@@ -1,15 +1,3 @@
-/*
-File .cpp
-
-Funzioni:
-Definisce le variabili e le funzioni esposte nel relativo file .h
-
-Contiene:
-- #include al proprio file .h (ricorda che tutte le dipendenze sono nel file .h, quindi questo include prende tutte quelle dipendenze)
-- Definizioni di variabili
-- Definizioni di funzioni
-*/
-
 #include "comms.h"
 
 WiFiClient wifiClient;

@@ -1,7 +1,6 @@
 #pragma once
 
 #include <ArduinoJson.h>
-#include <telemetry.h>
 #include <geofence.h>
 
 // -- Constants

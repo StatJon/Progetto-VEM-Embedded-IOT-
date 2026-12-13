@@ -1,24 +1,9 @@
 #pragma once
 
-/*
-File .h
-
-Funzioni:
-Possiede tutte le dipendenze del proprio file .cpp
-Espone le variabili e le funzioni del proprio file .cpp
-
-Contiene:
-- #include
-- #define
-- extern (serve per esporre le variabili all'esterno. | Struttura: extern Tipo nome | Esempio: extern WiFiClient avionicaClient)
-- firme delle funzioni (servono per esporre le funzioni all'esterno basta copia incollare la firma della funzione nel file .cpp, la firma è tutto quello che non è il corpo | Esempio: void HelloWorld(int parametro); )
-*/
-
 #include <WiFi.h> // Networking WiFi
 #include <PubSubClient.h> // Client MQTT
 #include <ArduinoJson.h>  // Parser JSON
 #include <mqttPackets.h>
-#include <telemetry.h>
 
 #define WIFI_SSID "Wokwi-GUEST"
 #define WIFI_PASSWORD ""

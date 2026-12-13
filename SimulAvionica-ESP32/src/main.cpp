@@ -9,10 +9,6 @@
 #include "geofence.h"
 #include "mqttPackets.h"
 #include "sensors.h"
-#include "telemetry.h"
-
-unsigned long lastTelemetryMs;
-const unsigned long TELEMETRY_INTERVAL_MS = 1000;
 
 // --- MAIN
 
@@ -40,21 +36,7 @@ void loop()
 {
   wifiCheck();
   mqttLoop();
-
-  // Loop telemetry, valutare se spostare in telemetry.h/cpp
-  unsigned long nowMs = millis();
-  if (nowMs - lastTelemetryMs >= TELEMETRY_INTERVAL_MS)
-  {
-    lastTelemetryMs = nowMs;
-    Serial.println("INFO: New Telemetry Loop");
-
-    outTime(telemetry);
-    outMPU(telemetry);
-    outBMP(telemetry);
-    outHMC(telemetry);
-    outGPS(telemetry);
-    geofenceCheckAndAlert(telemetry);
-    printTelemetry(telemetry);
-
-  }
+  telemetryAndSensorsLoop(telemetry);
+  geofenceCheckAndAlert(telemetry);
+  mqttSend();
 }

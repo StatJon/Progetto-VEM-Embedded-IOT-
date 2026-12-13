@@ -1,13 +1,20 @@
 #include "sensors.h"
 
-// --- Definitions
+// -- Definitions
 
 Adafruit_MPU6050 mpu;                                       // MotionProcessingUnit (AccelGyro)
 Adafruit_BMP280 bmp(pinBMP_CS);                             // BarometricPressure (Barometer)
 Adafruit_HMC5883_Unified hmc = Adafruit_HMC5883_Unified(1); // HoneywellMagneticCompass (Compass)
 NMEA gps(GPRMC);                                            // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
-// --- Protocol Init Functions
+Telemetry telemetry;                                        // Telemetry Global
+
+// -- Variables
+
+unsigned long lastTelemetryMs;
+const unsigned long TELEMETRY_INTERVAL_MS = 1000;
+
+// -- Protocol Init Functions
 
 void initI2C(int sda, int scl)
 {
@@ -29,7 +36,7 @@ void initSPI(int sck, int sdo, int sdi)
   Serial.println(sdi);
 }
 
-// --- Sensors Init Functions
+// -- Sensors Init Functions
 
 void initMPU()
 {
@@ -82,7 +89,7 @@ void initGPS() // Warning: uses gps-fake-chip, only prints out predetermined gps
   Serial.println("INFO: GPS initialized - Serial2, 9600 baud");
 }
 
-// --- Output Functions
+// -- Output Functions
 
 void outMPU(Telemetry &t)
 {
@@ -148,4 +155,72 @@ void outGPS(Telemetry &t)
 void outTime(Telemetry &t)
 {
   t.time = millis();
+}
+
+// -- Telemetry Functions
+
+void printTelemetry(const Telemetry &t)
+{
+  Serial.print("Timestamp ");
+  Serial.println(t.time);
+
+  Serial.print("MPU accel X:");
+  Serial.print(t.mpuOut.accelx);
+  Serial.print(" Y:");
+  Serial.print(t.mpuOut.accely);
+  Serial.print(" Z:");
+  Serial.print(t.mpuOut.accelz);
+  Serial.println(" m/s^2");
+
+  Serial.print("MPU gyro  X:");
+  Serial.print(t.mpuOut.gyrox);
+  Serial.print(" Y:");
+  Serial.print(t.mpuOut.gyroy);
+  Serial.print(" Z:");
+  Serial.print(t.mpuOut.gyroz);
+  Serial.println(" rad/s");
+
+  Serial.print("MPU temp  ");
+  Serial.print(t.mpuOut.temp);
+  Serial.println(" C");
+
+  Serial.print("BMP temp  ");
+  Serial.print(t.bmpOut.temp);
+  Serial.println(" C");
+  Serial.print("BMP press ");
+  Serial.print(t.bmpOut.pressure);
+  Serial.println(" hPa");
+  Serial.print("BMP alt   ");
+  Serial.print(t.bmpOut.altitude);
+  Serial.println(" m");
+
+  Serial.print("HMC heading ");
+  Serial.print(t.hmcOut.heading);
+  Serial.println(" deg");
+
+  Serial.print("GPS lat ");
+  Serial.print(t.gpsOut.lat);
+  Serial.print(" deg, lon ");
+  Serial.print(t.gpsOut.lon);
+  Serial.print(" deg, speed ");
+  Serial.print(t.gpsOut.speed);
+  Serial.println(" m/s");
+
+  Serial.print("Geofence Alert: ");
+  Serial.println(t.geofenceAlert);
+}
+
+void telemetryAndSensorsLoop(Telemetry &t){
+unsigned long nowMs = millis();
+  if (nowMs - lastTelemetryMs >= TELEMETRY_INTERVAL_MS)
+  {
+    lastTelemetryMs = nowMs;
+    Serial.println("INFO: New Telemetry Loop");
+    outTime(t);
+    outMPU(t);
+    outBMP(t);
+    outHMC(t);
+    outGPS(t);
+    printTelemetry(t);
+  }
 }

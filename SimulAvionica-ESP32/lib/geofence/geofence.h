@@ -2,7 +2,6 @@
 
 #include <Arduino.h>
 #include <Wire.h>
-#include <telemetry.h>
 #include <NMEA.h>
 #include <sensors.h>
 
