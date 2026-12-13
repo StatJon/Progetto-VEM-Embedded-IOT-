@@ -1,13 +1,10 @@
-#include <mqttPackets.h>
-
-char bufferTxMqtt[bufferMqtt_size];
-char bufferRxMqtt[bufferMqtt_size];
+#include "comms.h"
 
 void writeHelloDrone()
 {
     JsonDocument msg;
     msg["msg"] = "Hello from drone!";
-    serializeJson(msg, bufferTxMqtt, bufferMqtt_size);
+    serializeJson(msg, bufferTxMqtt, MQTT_BUFFER_SIZE);
 }
 
 void readHelloWeb(const char *payload, unsigned int length)
@@ -42,7 +39,7 @@ void writeJsonTelemetry(const Telemetry &t)
     msg["lon"] = t.gpsOut.lon;
     msg["speed"] = t.gpsOut.speed;
     msg["geofenceAlert"] = t.geofenceAlert;
-    serializeJson(msg, bufferTxMqtt, bufferMqtt_size);
+    serializeJson(msg, bufferTxMqtt, MQTT_BUFFER_SIZE);
 }
 
 void readJsonGeofence(const char *payload, unsigned int length) //TODO, temp confermare dopo creazione pubsubclient

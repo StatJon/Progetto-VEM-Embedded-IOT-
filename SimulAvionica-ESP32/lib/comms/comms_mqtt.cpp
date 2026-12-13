@@ -1,34 +1,5 @@
 #include "comms.h"
 
-WiFiClient wifiClient;
-PubSubClient mqttClient(wifiClient);
-unsigned long lastMqttReconnectMs = 0;
-const unsigned long MQTT_RECONNECT_INTERVAL_MS = 5000;
-// -- WiFi
-void wifiConnect()
-{
-    WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6);
-    Serial.println("INFO: Connecting to Wifi");
-    while (WiFi.status() != WL_CONNECTED)
-    {
-        delay(500);
-        Serial.print(".");
-    }
-    Serial.println("INFO: Wifi successfully connected");
-    Serial.println("IP : " + WiFi.localIP().toString());
-}
-
-void wifiCheck()
-{
-    if (!wifiClient.connected())
-    {
-        Serial.println("ALERT: Wifi connection lost, reconnecting...");
-        wifiConnect();
-    }
-}
-
-// --- Mqtt
-
 void mqttSubscribeAll()
 {
     mqttClient.subscribe(MQTT_TOPIC_HELLO_WEB, 1);
@@ -53,12 +24,17 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
 
 void mqttSendTelemetry(const Telemetry &t)
 {
-    
-    writeJsonTelemetry(t);
-    if (!mqttClient.publish(MQTT_TOPIC_TELEMETRY, bufferTxMqtt))
+    unsigned long nowMs = millis();
+    if (nowMs - lastMqttPublishMs >= MQTT_PUBLISH_INTERVAL_MS)
     {
-        Serial.println("ALERT: MQTT telemetry publish failed");
-    };
+        lastMqttPublishMs = nowMs;
+
+        writeJsonTelemetry(t);
+        if (!mqttClient.publish(MQTT_TOPIC_TELEMETRY, bufferTxMqtt))
+        {
+            Serial.println("ALERT: MQTT telemetry publish failed");
+        };
+    }
 }
 
 void mqttReconnect()
@@ -86,7 +62,7 @@ void mqttSetup()
 {
     mqttClient.setServer(MQTT_HOST, MQTT_PORT);
     mqttClient.setCallback(mqttCallback);
-    mqttClient.setBufferSize(bufferMqtt_size);
+    mqttClient.setBufferSize(MQTT_BUFFER_SIZE);
     mqttClient.connect(MQTT_CLIENT_ID);
     mqttSubscribeAll();
 }

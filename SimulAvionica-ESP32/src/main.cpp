@@ -7,7 +7,6 @@
 // Modules
 #include "comms.h"
 #include "geofence.h"
-#include "mqttPackets.h"
 #include "sensors.h"
 
 // --- MAIN
