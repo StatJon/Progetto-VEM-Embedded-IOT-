@@ -7,9 +7,10 @@
 
 #define WIFI_SSID "Wokwi-GUEST"
 #define WIFI_PASSWORD ""
-#define MQTT_HOST "broker.hivemq.com"
+#define MQTT_HOST IPAddress(3, 75, 53, 208)
+//#define MQTT_HOST "broker.hivemq.com"
 #define MQTT_PORT 1883
-#define MQTT_CLIENT_ID "simulavionica-esp32"
+#define MQTT_CLIENT_ID_PREFIX "simulavionica-esp32-"
 
 #define MQTT_TOPIC_PREFIX "jonhiba_drone"
 #define MQTT_TOPIC_HELLO_DRONE MQTT_TOPIC_PREFIX "/HelloDrone"
@@ -18,13 +19,14 @@
 #define MQTT_TOPIC_GEOFENCE MQTT_TOPIC_PREFIX "/Geofence"
 
 #define MQTT_BUFFER_SIZE 512
-#define MQTT_RECONNECT_INTERVAL_MS 5000
+#define MQTT_RECONNECT_INTERVAL_MS 10000
 #define MQTT_PUBLISH_INTERVAL_MS 1000
 
 extern WiFiClient wifiClient;
 extern PubSubClient mqttClient;
 extern unsigned long lastMqttReconnectMs;
 extern unsigned long lastMqttPublishMs;
+extern char mqttClientId[32];
 extern char bufferTxMqtt[MQTT_BUFFER_SIZE];
 extern char bufferRxMqtt[MQTT_BUFFER_SIZE];
 

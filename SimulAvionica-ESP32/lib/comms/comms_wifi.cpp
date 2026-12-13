@@ -15,7 +15,7 @@ void wifiConnect()
 
 void wifiCheck()
 {
-    if (!wifiClient.connected())
+    if (WiFi.status() != WL_CONNECTED)
     {
         Serial.println("ALERT: Wifi connection lost, reconnecting...");
         wifiConnect();
