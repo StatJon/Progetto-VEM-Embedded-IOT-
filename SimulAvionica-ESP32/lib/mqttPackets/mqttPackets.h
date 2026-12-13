@@ -4,7 +4,7 @@
 #include <geofence.h>
 
 // -- Constants
-const int bufferMqtt_size = 256;
+const int bufferMqtt_size = 512;
 
 // -- Globals
 // All data must be stored and read from the two mqtt buffers below
@@ -13,7 +13,6 @@ extern char bufferRxMqtt[bufferMqtt_size];
 
 // -- Functions
 
-// Mqtt test function
 void writeHelloDrone();
 void readHelloWeb(const char *payload, unsigned int length);
 void writeJsonTelemetry(const Telemetry &t);

@@ -38,5 +38,5 @@ void loop()
   mqttLoop();
   telemetryAndSensorsLoop(telemetry);
   geofenceCheckAndAlert(telemetry);
-  mqttSend();
+  mqttSendTelemetry(telemetry);
 }

@@ -4,7 +4,6 @@ WiFiClient wifiClient;
 PubSubClient mqttClient(wifiClient);
 unsigned long lastMqttReconnectMs = 0;
 const unsigned long MQTT_RECONNECT_INTERVAL_MS = 5000;
-
 // -- WiFi
 void wifiConnect()
 {
@@ -21,7 +20,8 @@ void wifiConnect()
 
 void wifiCheck()
 {
-    if (!wifiClient.connected()){
+    if (!wifiClient.connected())
+    {
         Serial.println("ALERT: Wifi connection lost, reconnecting...");
         wifiConnect();
     }
@@ -51,8 +51,14 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
     }
 }
 
-void mqttSend()
+void mqttSendTelemetry(const Telemetry &t)
 {
+    
+    writeJsonTelemetry(t);
+    if (!mqttClient.publish(MQTT_TOPIC_TELEMETRY, bufferTxMqtt))
+    {
+        Serial.println("ALERT: MQTT telemetry publish failed");
+    };
 }
 
 void mqttReconnect()
@@ -80,6 +86,7 @@ void mqttSetup()
 {
     mqttClient.setServer(MQTT_HOST, MQTT_PORT);
     mqttClient.setCallback(mqttCallback);
+    mqttClient.setBufferSize(bufferMqtt_size);
     mqttClient.connect(MQTT_CLIENT_ID);
     mqttSubscribeAll();
 }

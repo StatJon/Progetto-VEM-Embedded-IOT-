@@ -21,8 +21,9 @@ extern PubSubClient mqttClient;
 
 void wifiConnect();
 void wifiCheck();
+
 void mqttCallback(char *topic, byte *payload, unsigned int length);
-void mqttSend();
+void mqttSendTelemetry(const Telemetry &t);
 void mqttReconnect();
 void mqttSubscribeAll();
 void mqttSetup();
