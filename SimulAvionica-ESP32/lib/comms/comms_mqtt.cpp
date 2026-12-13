@@ -70,7 +70,7 @@ void mqttSetup()
     mqttClient.setBufferSize(MQTT_BUFFER_SIZE);
     mqttClient.connect(MQTT_CLIENT_ID);
     mqttSubscribeAll();
-
+    mqttSendHello();
 }
 
 void mqttLoop()

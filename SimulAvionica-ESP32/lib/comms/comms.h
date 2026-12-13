@@ -40,6 +40,7 @@ void readJsonGeofence(const char *payload, unsigned int length);
 
 // -- Mqtt
 void mqttCallback(char *topic, byte *payload, unsigned int length);
+void mqttSendHello();
 void mqttSendTelemetry(const Telemetry &t);
 void mqttReconnect();
 void mqttSubscribeAll();
