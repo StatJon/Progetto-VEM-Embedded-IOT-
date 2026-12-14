@@ -7,7 +7,7 @@ Adafruit_BMP280 bmp(pinBMP_CS);                             // BarometricPressur
 Adafruit_HMC5883_Unified hmc = Adafruit_HMC5883_Unified(1); // HoneywellMagneticCompass (Compass)
 NMEA gps(GPRMC);                                            // NationalMarineElectronicsAssociation (GPS), GPS+RecommendedMinumumSpecificGNSSData
 
-Telemetry telemetry;                                        // Telemetry Global
+Telemetry telemetry; // Telemetry Global
 
 // -- Variables
 
@@ -210,8 +210,9 @@ void printTelemetry(const Telemetry &t)
   Serial.println(t.geofenceAlert);
 }
 
-void telemetryAndSensorsLoop(Telemetry &t){
-unsigned long nowMs = millis();
+void telemetryAndSensorsLoop(Telemetry &t)
+{
+  unsigned long nowMs = millis();
   if (nowMs - lastTelemetryMs >= TELEMETRY_INTERVAL_MS)
   {
     lastTelemetryMs = nowMs;

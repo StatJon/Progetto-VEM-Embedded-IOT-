@@ -1,4 +1,4 @@
-const BROKER_URL = 'ws://broker.hivemq.com:8000/mqtt';
+const BROKER_URL = 'wss://broker.hivemq.com:8884/mqtt';
 const PREFIX = 'jonhiba_drone';
 const TOPIC_TELEMETRY = PREFIX + '/Telemetry';
 const TOPIC_GEOFENCE = PREFIX + '/Geofence';

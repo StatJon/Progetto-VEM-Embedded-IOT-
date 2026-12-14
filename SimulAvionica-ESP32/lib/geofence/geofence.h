@@ -20,4 +20,5 @@ extern GeofenceData geofenceDataDrone;
 // -- Functions
 void resetGeofence();
 void updateGeofence(GeofenceData &g);
+void printGeofenceData(GeofenceData &g);
 void geofenceCheckAndAlert(Telemetry &t);
