@@ -10,20 +10,68 @@
 
 <body>
     <section id="status-section">
-        <label>
+        <label id="status-label">
             Stato:
-            <output> </output>
+            <output id="status-output"></output>
         </label>
-
     </section>
 
-    <section id="Telemetry">
+    <!-- MpuOut: accelx, accely, accelz, gyrox, gyroy, gyroz, temp -->
+    <section id="imu-section">
+        <p id="imu-title">MPU</p>
         <label id="accel-label">
             Accel:
-            <output id="accel-output"> </output>
+            <output id="accel-output"></output>
         </label>
-
+        <label id="gyro-label">
+            Gyro:
+            <output id="gyro-output"></output>
+        </label>
     </section>
+
+    <!-- BmpOut: temp, pressure, altitude -->
+    <section id="baro-section">
+        <p id="baro-title">BMP</p>
+        <label id="baro-temp-label">
+            Temp:
+            <output id="baro-temp-output"></output>
+        </label>
+        <label id="pressure-label">
+            Pressione:
+            <output id="pressure-output"></output>
+        </label>
+        <label id="altitude-label">
+            Altitudine:
+            <output id="altitude-output"></output>
+        </label>
+    </section>
+
+    <!-- HmcOut: heading -->
+    <section id="compass-section">
+        <p id="compass-title">Bussola</p>
+        <label id="heading-label">
+            Heading:
+            <output id="heading-output"></output>
+        </label>
+    </section>
+
+    <!-- GpsOut: lat, lon, speed -->
+    <section id="gps-section">
+        <p id="gps-title">GPS</p>
+        <label id="lat-label">
+            Lat:
+            <output id="lat-output"></output>
+        </label>
+        <label id="lon-label">
+            Lon:
+            <output id="lon-output"></output>
+        </label>
+        <label id="speed-label">
+            Velocità:
+            <output id="speed-output"></output>
+        </label>
+    </section>
+
     <section id="geofence-section">
         <p id="geofence-title">Fence:</p>
         <label id="geofence-lat-label">
@@ -31,15 +79,16 @@
         </label>
         <label id="geofence-lon-label">
             <input id="geofence-lon-input" placeholder="Longitudine" type="text">
-        </label id="geofence-radius-label">
-        <label>
+        </label>
+        <label id="geofence-radius-label">
             <input id="geofence-radius-input" placeholder="Raggio" type="text">
         </label>
         <button id="geofence-send-button">Invia</button>
-        <p id="geofence-status">true</p> <!--da implementare il bool-->
-
+        <p id="geofence-status"></p>
     </section>
+
     <script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>

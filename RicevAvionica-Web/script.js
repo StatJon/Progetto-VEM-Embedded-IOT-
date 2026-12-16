@@ -6,6 +6,14 @@ const TOPIC_HELLO_WEB = PREFIX + '/HelloWeb';
 
 const statusOutput = document.querySelector('#status-section output');
 const accelOutput = document.getElementById('accel-output');
+const gyroOutput = document.getElementById('gyro-output');
+const baroTempOutput = document.getElementById('baro-temp-output');
+const pressureOutput = document.getElementById('pressure-output');
+const altitudeOutput = document.getElementById('altitude-output');
+const headingOutput = document.getElementById('heading-output');
+const latOutput = document.getElementById('lat-output');
+const lonOutput = document.getElementById('lon-output');
+const speedOutput = document.getElementById('speed-output');
 const geofenceStatus = document.getElementById('geofence-status');
 
 const client = mqtt.connect(BROKER_URL, {
@@ -36,6 +44,14 @@ client.on('message', (topic, payload) => {
     let t;
     try { t = JSON.parse(text); } catch (e) { return; }
     accelOutput.textContent = t.accelx + ', ' + t.accely + ', ' + t.accelz;
+    gyroOutput.textContent = t.gyrox + ', ' + t.gyroy + ', ' + t.gyroz;
+    baroTempOutput.textContent = t.temp;
+    pressureOutput.textContent = t.pressure;
+    altitudeOutput.textContent = t.altitude;
+    headingOutput.textContent = t.heading;
+    latOutput.textContent = t.lat;
+    lonOutput.textContent = t.lon;
+    speedOutput.textContent = t.speed;
     geofenceStatus.textContent = t.geofenceAlert ? 'FUORI DAL FENCE' : 'dentro il fence';
   }
 });

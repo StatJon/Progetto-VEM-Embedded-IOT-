@@ -52,7 +52,6 @@ section {
 }
 
 #status-label,
-#accel-label,
 #geofence-title {
     margin: 0;
     color: var(--text-muted);
@@ -70,6 +69,19 @@ output:empty::before {
     content: "—";
     color: var(--text-muted);
 }
+#imu-section label {
+    display: block;
+    color: var(--text);
+}
+#baro-section label {
+    display: block;
+    color: var(--text);
+}
+#gps-section label {
+    display: block;
+    color: var(--text);
+}
+
 
 #geofence-section {
     display: flex;
